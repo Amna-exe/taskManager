@@ -60,7 +60,9 @@ app.post('/api/tasks', async (request, response) => {
   }
 
   const title =
-    typeof request.body.title === 'string' ? request.body.title.trim() : '';
+    request.body && typeof request.body.title === 'string'
+      ? request.body.title.trim()
+      : '';
 
   if (title.length === 0 || title.length > 240) {
     return response

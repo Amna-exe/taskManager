@@ -75,7 +75,7 @@ Pytest writes its JUnit report to `/reports/report.xml` in the test container. T
 
 ## Jenkins
 
-Configure Jenkins with the Node.js and Docker CLI prerequisites, a Docker daemon accessible to the agent, the GitHub plugin, and the Email Extension plugin. Configure a GitHub webhook to notify Jenkins of pushes and set `NOTIFICATION_EMAIL` in the Jenkinsfile or Jenkins job environment. The email account and SMTP settings belong in Jenkins/plugin configuration, not in this repository.
+Configure Jenkins with the Node.js and Docker CLI prerequisites, a Docker daemon accessible to the agent, the GitHub plugin, and the Email Extension plugin. Configure a GitHub webhook to notify Jenkins of pushes and provide a recipient through the `NOTIFICATION_EMAIL` build parameter. The email account and SMTP settings belong in Jenkins/plugin configuration, not in this repository.
 
 The five declarative pipeline stages lint, build, deploy MongoDB and the app on a dedicated Docker network, run the Selenium container, and send a build notification. MongoDB data is stored in the named Docker volume `task-manager-mongo-data`; pipeline cleanup removes only the named containers and intentionally preserves that volume.
 

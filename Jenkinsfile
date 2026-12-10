@@ -18,7 +18,14 @@ pipeline {
     MONGO_CONTAINER = 'task-manager-mongo'
     APP_CONTAINER = 'task-manager-app'
     TEST_CONTAINER = 'task-manager-selenium-tests'
-    NOTIFICATION_EMAIL = ''
+  }
+
+  parameters {
+    string(
+      name: 'NOTIFICATION_EMAIL',
+      defaultValue: '',
+      description: 'Optional recipient for build success and failure emails.'
+    )
   }
 
   stages {
