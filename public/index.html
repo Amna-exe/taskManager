@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="A simple, thoughtful place to keep track of your tasks.">
+    <title>Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Task Manager home">
+          <span class="brand-mark" aria-hidden="true">✓</span>
+          <span>daymark</span>
+        </a>
+        <span class="topbar-note">A little more focus, every day</span>
+      </header>
+
+      <section class="task-panel" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL WORKSPACE</p>
+          <h1 id="page-title">Task Manager</h1>
+          <p class="subtitle">Make space for what matters. One task at a time.</p>
+        </div>
+
+        <form class="task-form" id="task-form">
+          <label class="visually-hidden" for="task-input">What needs to get done?</label>
+          <div class="input-wrap">
+            <span class="input-plus" aria-hidden="true">+</span>
+            <input id="task-input" name="title" type="text" maxlength="240" placeholder="What needs to get done?" autocomplete="off" data-testid="task-input" required>
+          </div>
+          <button class="add-button" type="submit" data-testid="add-task">Add task <span aria-hidden="true">↗</span></button>
+        </form>
+
+        <div class="list-heading">
+          <h2>Your tasks</h2>
+          <span class="task-count" id="task-count" aria-live="polite">0 tasks</span>
+        </div>
+
+        <p class="notice" id="notice" role="status" aria-live="polite"></p>
+        <ul class="task-list" id="task-list" aria-label="Your tasks"></ul>
+        <div class="empty-state" id="empty-state">
+          <span class="empty-icon" aria-hidden="true">✳</span>
+          <p class="empty-title">Your list is a blank canvas</p>
+          <p>Add your first task above and get things moving.</p>
+        </div>
+
+        <footer class="panel-footer">
+          <span class="footer-spark" aria-hidden="true">✦</span>
+          <span>Small steps add up to big things.</span>
+        </footer>
+      </section>
+
+      <p class="page-note">A calmer way to get things done.</p>
+    </main>
+  </body>
+</html>

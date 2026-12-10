@@ -1,0 +1,21 @@
+{
+  "name": "task-manager-jenkins-cicd",
+  "version": "1.0.0",
+  "description": "A MongoDB-backed task manager prepared for Jenkins CI/CD.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build.js",
+    "lint": "eslint server.js scripts/build.js public/app.js"
+  },
+  "engines": {
+    "node": ">=18 <19"
+  },
+  "dependencies": {
+    "express": "4.21.2",
+    "mongoose": "8.9.5"
+  },
+  "devDependencies": {
+    "eslint": "8.57.1"
+  }
+}
